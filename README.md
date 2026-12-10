@@ -1,0 +1,2 @@
+# PRTP_CadVeriOfficer
+OpenSCAD・build123dパラメータファイルのスキーマ+バリデーター
