@@ -1,0 +1,13 @@
+{
+  "schema": "part-params",
+  "schemaVersion": "0.1.0",
+  "units": "cm",
+  "params": {
+    "width": 60.0,
+    "depth": 40.0,
+    "thick": 4.0,
+    "hole_d": 3.4,
+    "hole_inset": 8.0,
+    "fillet_r": 2.0
+  }
+}

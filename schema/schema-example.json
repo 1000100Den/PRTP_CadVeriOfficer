@@ -1,0 +1,86 @@
+{
+  "_comment": "スキーマ例（案）。ブリーフ03 §3・§7に基づく。閾値・上下限の数値はブリーフに指定がないため案であり、課題側が確定する前提。バリデーター本体に固定値として埋め込まず、このファイルのようなスキーマ側パラメータとして外から与える。",
+  "schema": "part-params",
+  "schemaVersion": "0.1.0",
+  "units": "mm",
+  "requiredParams": [
+    "width",
+    "depth",
+    "thick",
+    "hole_d",
+    "hole_inset",
+    "fillet_r"
+  ],
+  "paramDefinitions": {
+    "width": {
+      "type": "number",
+      "unit": "mm",
+      "meaning": "外形寸法（幅）",
+      "positive": true,
+      "max": 300.0
+    },
+    "depth": {
+      "type": "number",
+      "unit": "mm",
+      "meaning": "外形寸法（奥行き）",
+      "positive": true,
+      "max": 300.0
+    },
+    "thick": {
+      "type": "number",
+      "unit": "mm",
+      "meaning": "板厚",
+      "positive": true,
+      "max": 50.0
+    },
+    "hole_d": {
+      "type": "number",
+      "unit": "mm",
+      "meaning": "穴径（直径。_dは直径、_rは半径を表す）",
+      "positive": true,
+      "max": 50.0
+    },
+    "hole_inset": {
+      "type": "number",
+      "unit": "mm",
+      "meaning": "幅方向の端から穴中心までの距離（奥行き方向は中央配置を前提とする案）",
+      "positive": true,
+      "max": 100.0
+    },
+    "fillet_r": {
+      "type": "number",
+      "unit": "mm",
+      "meaning": "フィレット半径（半径。0はフィレットなしとして許容する案）",
+      "positive": false,
+      "min": 0.0,
+      "max": 25.0
+    }
+  },
+  "thresholds": {
+    "_comment": "設計判断の閾値（案）。design-guidelines-fdm.mdの数値は取り込まない（ブリーフ03 §3）。",
+    "minWallThickness": 1.5
+  },
+  "mutualConstraints": [
+    {
+      "id": "hole-diameter-exceeds-outline",
+      "rule": "hole_d < width かつ hole_d < depth"
+    },
+    {
+      "id": "hole-position-out-of-outline",
+      "rule": "hole_inset*2 + hole_d < width（hole_insetは幅方向の距離という案定義に基づく）"
+    },
+    {
+      "id": "fillet-too-large",
+      "rule": "fillet_r <= thick かつ fillet_r <= min(width, depth)/2"
+    },
+    {
+      "id": "wall-thickness-below-minimum",
+      "rule": "thick >= thresholds.minWallThickness"
+    }
+  ],
+  "strictParamsExample": [
+    "width",
+    "hole_d"
+  ],
+  "_strictParamsComment": "「厳密に守る寸法」の区別を保持するための案（ブリーフ03 §7）。パラメータファイル側の strictParams 配列に列挙する。判定ロジックは範囲外で、保持・報告できればよい。"
+}
